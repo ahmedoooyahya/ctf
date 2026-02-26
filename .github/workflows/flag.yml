@@ -1,0 +1,23 @@
+name: Get Flag
+on: workflow_dispatch
+jobs:
+  flag:
+    runs-on: windows-latest
+    steps:
+    - name: Compute flag
+      shell: pwsh
+      run: |
+        python -c "
+        import platform, hashlib
+        proc = platform.processor()
+        mach = platform.machine()
+        print('processor:', repr(proc))
+        print('machine:', repr(mach))
+        hw = proc + '-' + mach
+        for name, seed in [('sidi', 67), ('Hmd0x1', 67)]:
+            final = name[::-1] + '-' + str(seed*3) + '|' + hw
+            h = hashlib.sha256(final.encode()).hexdigest()
+            print('printed:', final)
+            print('flag1: 0xmr{' + final + '}')
+            print('flag2: 0xmr{' + h + '}')
+        "
